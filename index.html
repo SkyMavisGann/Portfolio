@@ -107,6 +107,7 @@
             align-items: center;
             margin: 4rem 0 2rem 0; /* Spacing above and below the billboard */
             padding: 1rem 0;
+            gap: 10px;
         }
 
         /* The Full-Width Beam */
@@ -148,7 +149,10 @@
         #aboutme {
             background-size: 200px 100px;
         }
+
+
         #aboutBillboard .aboutParagraph {
+            
             font-family: sans-serif;
             font-size: large;
             color: white;
@@ -156,6 +160,21 @@
             
             text-align: center; 
             align-content: center;
+        }
+
+        .aboutParagraph img {
+            max-width: 100%;
+            justify-content: middle center;
+            
+            height: auto;
+            transition: all 500ms ease-in-out;
+            border-radius: 10px;
+        }
+
+        .aboutParagraph img:hover {
+            border-radius: 10px;
+            content: url("static/Snapchat-2116940027PixelartWink.png");
+            transform: scale(1.0);
         }
 
         /* --- Interlocking Gear Demonstration --- */
@@ -337,6 +356,12 @@
 
     <section id = "aboutme">
          <div class="rafter-header">
+            <div id = "aboutBillboard" class="billboard-sign" style="background-image: url('static/billboardMini.png'); max-width: 270px; height: 300px;">
+                <div class ="aboutParagraph">
+                    <img src="static/Snapchat-2116940027Pixelart.png" alt="Photo of me"> 
+                </div>
+                
+            </div>
             <div id = "aboutBillboard" class="billboard-sign" style="background-image: url('static/billboardMini.png'); max-width: 500px;">
                 <h2>About Me</h2>
                 <div class ="aboutParagraph">
@@ -346,6 +371,7 @@
                 </div>
                 
             </div>
+            
         </div>
     </section>
 
@@ -524,6 +550,19 @@
                     <h3>Object Impermanence</h3>
                     <p class="line-clamp-2">Solo Developer | UNL Virtual Reality Course</p>
                     <img src="static/Gamephotos/ObjectImpermLogo.png" alt="Object Impermanence Photo">
+                </div>
+            </a>
+            <a href="game.html?id=weeping-angel-sim" style="text-decoration: none; color: inherit;" class="piston-card-wrapper">
+
+                <div class="piston-sprite"></div>
+                <div class="pistonGear-sprite"></div>
+
+                <div class="piston-spriteRight"></div>
+                <div class="pistonGear-spriteRight"></div>
+                <div class="card product-card">
+                    <h3>Weeping Angel Simulator</h3>
+                    <p class="line-clamp-2">Solo Developer | UNL Game Dev Club</p>
+                    <img src="static/Gamephotos/weeping.jpg" alt="Weeping Angel Simulator Photo">
                 </div>
             </a>
         </div>
