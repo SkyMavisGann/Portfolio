@@ -97,4 +97,20 @@
     ::-webkit-scrollbar {
     width: 0px; /* Make it wide enough to fit your sprite */
 }
+/* --- ABOUT SECTION MOBILE FIXES --- */
+    .about-rafter {
+        flex-direction: column; /* Forces the vertical stack! */
+        gap: 2rem; /* Closes the gap slightly for mobile */
+    }
+
+    .photo-billboard {
+        width: 280px; /* Keep it a fixed square on mobile */
+        height: 280px;
+        padding: 1.5rem;
+    }
+
+    .text-billboard {
+        width: 90%; /* Let the text panel stretch to fit the phone width */
+        padding: 2rem 1rem; /* Smaller padding on the sides for text */
+    }
 }
