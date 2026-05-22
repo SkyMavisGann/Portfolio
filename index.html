@@ -263,6 +263,7 @@
             flex-direction: column;
             gap: 1.5rem;
             min-width: 250px;
+            justify-content: center;
         }
 
         .social-row {
@@ -315,6 +316,76 @@
             font-size: 2rem;
             margin-bottom: 1rem;
             color: var(--primary-accent);
+        }
+        /* --- ACTIVE TERMINAL STYLING --- */
+        .message-terminal {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            flex-direction: column;
+            text-align: left; /* Aligns text cleanly for forms */
+        }
+
+        .message-terminal h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-accent);
+            text-align: center;
+        }
+
+        #transmission-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+
+        #transmission-form label {
+            font-size: 1.2rem;
+            color: white;
+            text-shadow: 1px 1px 0px rgba(0,0,0,0.8);
+        }
+
+        #transmission-form input,
+        #transmission-form textarea {
+            width: 100%;
+            padding: 0.8rem;
+            background-color: rgba(0, 0, 0, 0.4); /* Dark inset look */
+            border: 2px solid #555;
+            color: white;
+            font-family: 'Nokia', sans-serif;
+            border-radius: 2px;
+            outline: none;
+            transition: all 0.3s ease;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.6);
+        }
+
+        /* Hover & Focus states for inputs */
+        #transmission-form input:focus,
+        #transmission-form textarea:focus {
+            border-color: var(--primary-accent);
+            background-color: rgba(0, 0, 0, 0.6);
+        }
+
+        .transmit-btn {
+            width: 100%;
+            height: 50px;
+            margin: 10px 0 0 0;
+            font-size: 1.5rem;
+        }
+
+        #form-status {
+            display: none;
+            text-align: center;
+            font-size: 1.2rem;
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 2px;
         }
     </style>
     <link rel="stylesheet" href="static/stylesMobile.css?v=2.0">
@@ -518,13 +589,27 @@
                     </a>
                 </div>
 
-                <div class="message-placeholder">
-                    <h3>Direct Messaging</h3>
-                    <p style="font-size: 1.2rem; line-height: 1.5; opacity: 0.8;">
-                        [ Transmission Interface Offline ]<br><br>
-                        Awaiting logic module installation. Please use the Direct Ping option to the left to establish a connection.
-                    </p>
-                </div>
+                <div class="message-terminal">
+                <h3>Direct Messaging</h3>
+                
+                <form id="transmission-form" action="https://formspree.io/f/mjgzrydr" method="POST">
+                    
+                    <div class="input-group">
+                        <input type="text" id="name" name="name" required placeholder="Enter Name">
+                    </div>
+
+                    <div class="input-group">
+                        <input type="email" id="email" name="email" required placeholder="Enter Email">
+                    </div>
+
+                    <div class="input-group">
+                        <textarea id="message" name="message" rows="4" required placeholder="Enter message..."></textarea>
+                    </div>
+
+                    <button type="submit" class="transmit-btn">Send!</button>
+                    <p id="form-status"></p>
+                </form>
+            </div>
 
             </div>
         </div>
@@ -747,6 +832,48 @@
     // 2. Attach the tripwire to every single piston card on the page
     pistonCards.forEach(card => {
         pistonObserver.observe(card);
+    });
+
+        // --- messaging ---
+    const form = document.getElementById("transmission-form");
+    const status = document.getElementById("form-status");
+
+    form.addEventListener("submit", async function(event) {
+        // Stop the browser from leaving the page
+        event.preventDefault();
+        
+        // Package the data
+        const data = new FormData(form);
+        
+        try {
+            //  Send the ping silently
+            const response = await fetch(event.target.action, {
+                method: form.method,
+                body: data,
+                headers: {
+                    'Accept': 'application/json'
+                }
+            });
+            
+            // Update the UI based on the response
+            if (response.ok) {
+                status.innerHTML = "Transmission Successful. Awaiting reply.";
+                status.style.backgroundColor = "rgba(0, 255, 0, 0.1)";
+                status.style.color = "#00ff00"; // Green for success
+                status.style.display = "block";
+                form.reset(); // Clears the form
+            } else {
+                status.innerHTML = "Error: Logic module failure. Try direct ping.";
+                status.style.backgroundColor = "rgba(255, 0, 0, 0.1)";
+                status.style.color = "#ff4444"; // Red for error
+                status.style.display = "block";
+            }
+        } catch (error) {
+            status.innerHTML = "Error: Network disconnect.";
+            status.style.backgroundColor = "rgba(255, 0, 0, 0.1)";
+            status.style.color = "#ff4444";
+            status.style.display = "block";
+        }
     });
 </script>
 </body>
