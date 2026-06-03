@@ -61,6 +61,15 @@
             color: var(--primary-accent);
         }
 
+        h3 {
+            font-family: 'RainyHearts', sans-serif;
+            text-shadow: 0 4px 0 rgba(0,0,0,0.8); 
+            margin-top: 3rem; 
+            font-size: 1.5rem;
+            text-align: center;
+            color: var(--primary-accent);
+        }
+
         /* Modular Image Gallery */
         .gallery-grid {
             display: grid;
@@ -75,7 +84,7 @@
             object-fit: cover;
             border: 4px solid #2c3e50;
             border-radius: 4px;
-            image-rendering: pixelated; /* Keeps your pixel art crisp! */
+            image-rendering: pixelated;
             transition: transform 0.2s ease;
         }
 
@@ -153,7 +162,7 @@
             line-height: 1.6;
             padding: 2rem;
 
-            min-height: 240px; /* Forces the element to be tall enough for your image */
+            min-height: 240px;
             display: flex; 
             align-items: center; 
             justify-content: center; 
@@ -201,6 +210,63 @@
             z-index: -50; 
 
         }
+
+        #process-image-gallery {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .process-images {
+            width: 50vw;
+            height: 50vh;
+            object-fit: cover;
+            border: 4px solid #2c3e50;
+            border-radius: 4px;
+            image-rendering: pixelated; 
+            transition: transform 0.2s ease;
+        }
+
+        .process-gallery-image {
+            width: 50vw;
+            height: auto;
+        }
+        .process-text {
+            max-width: 75vw;
+            margin: 1rem auto;
+            padding: 1rem;
+            background-color: rgba(17, 16, 52, 0.8);
+            border: 2px solid #2c3e50;
+            border-radius: 4px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .drop-down-button {
+                background-color: transparent;
+                border: none;
+                color: var(--primary-accent);
+                font-size: 1.5rem;
+                cursor: pointer;
+                font-size: 2rem;
+                display: block; 
+                margin: 15px auto; 
+                padding: 15px 10px; 
+                
+                border: 2px solid var(--primary-accent); 
+                width: 100px;
+                height: auto;
+                border-radius: 2px;
+                box-shadow: 0 4px 0 rgba(0,0,0,0.8);
+                transition: all 0.3s ease-out;
+                outline: none;
+        }
+        .drop-down-button:hover {
+            color: white;
+            transform: translateY(-5px);
+            box-shadow: inset 100px 0 0 0 var(--btn-hover-fill);
+        }
     </style>
 </head>
 <body>
@@ -231,10 +297,20 @@
 
         <h2>Visual Records</h2>
         <div id="game-gallery" class="gallery-grid">
-            </div>
-            <br>
-            <h2>Info</h2>
-            <p id="game-info"></p>
+        </div>
+        <br>
+        <h2>Info</h2>
+        <p id="game-info"></p>
+        <br>
+
+        <h2>My Process</h2>
+        
+        
+        <div id="process-image-gallery"></div>
+        
+        </div>
+        
+        
     </div>
     <div id="lightbox">
         <span id="lightbox-close">X</span>
@@ -264,6 +340,18 @@
                     "static/Gamephotos/mariana/mariana-screenshot-5.png"
                 ],
                 bgImage: "static/Gamephotos/mariana/MarianaLibraryHeroSide.png",
+                processOptionTitles: [
+                    "Procedural Animation",
+                    "Map Feature"
+                ],
+                processGallery: [
+                    "static/Gamephotos/mariana/mariana6.gif",
+                    "static/Gamephotos/mariana/DiverMap.png"
+                ],
+                processGalleryText: [
+                    "This the Orsis squid on the second level of Mariana. Moving through it's tentacles pushes them out of the way.\n\nI have always loved procedural animation. It's such a fun and fantastical concept to me. At first it seemed like a scary concept. Mariana was made in Gamemaker not Unity. While Unity has tools to implement IK by default, Gamemaker does not. The decision I made was to create the Inverse Kinematics myself using the FABRIK system. This decision not only made my game more sensational and intriguing, it also was a genuinely fun programming challenge. \n\nThis feature works by having multiple sections of tentacle, each tentacle knows what number it is and who it's parent tentacle is. The origin of the tentacle is at it's top. So in order to calculate it's position it must use cosine and sine of the angle of the tentacle above and multiple by it's length. \n\n(sin(angle) = x/sprite_height) and (cos(angle) = y/sprite_height).\n\nThe only thing left to do is rotate the tentacle away from the player. However you want to do this bassed on the players speed, so in order to find which direction the player is moving as well as speed you can find \n\nx pos - previous x pos. \n\nIf no one is pushing a tentacle they slowly rotate back down to have an angle of 0.\n\n FABRIK is simply “forwards and backwards reaching inverse kinematics”, you move each segment forwards to it's target and then the next segment to the tail of it's parent segment, then reverse it to the starting point and repeat. But when I got it working I was so excited!",
+                    "This is the map feature of the game. By buying an outdated map you can see where the bodies of \"previous divers\"(aka your bodies) with a sinoid glowing blue effect.\n\nTo do this I had to make a project of 11.2x scale from the map to the real room.\n\nThe most challanging part is if you died in another room. If you did I want the map to show the location of the doorway to that door. However if you died a few rooms over it will glow at the door that will lead you to the room next to the room you died.\n\nEssentially it should lead you on a path to your body. Going door to door.\n\nHowever this means I need to know the location of each room. To do this I named each room with the prefix of the previous room Ex.\n\n\"Room1_SideRoom1\"\n\nwhere you are in SideRoom1 and Room1 is the previous room. \n\nDoing this allows me to backtrace all the way to the room you respawn in and place a glow on the correct door."
+                ],
                 info: "Mariana was my highschool dream game that I created over the course of 3 years while studying computer science at the University of Nebraska-Lincoln.\n\n I coded Mariana by hand from the ground up to learn gamemaker. The goal was to make a juicy feeling underwater metrovoidvania game that showcases deep sea gigantism.\n\nPersonally I love deep sea gigantism. I love the Magnapinna Squid(what the main squid is based on) and the mystery behind it. I made this game because I was passionate about the topic and I wanted my game idea to come to life. I wanted it to feel good to play and be fun. I wanted to make people feel the awe I felt when learning about deep sea creatures."
             },
             "alien-collector": {
@@ -280,6 +368,14 @@
                     "static/Gamephotos/alien-screenshot3.webp",
                     "static/Gamephotos/alien-screenshot4.webp",
                     "static/Gamephotos/alien-screenshot2.webp"
+                ],
+                processOptionTitles: [
+                ],
+                processGallery: [
+                    
+                ],
+                processGalleryText: [
+
                 ],
                 bgImage: "static/Gamephotos/alien-screenshot3.webp",
                 info: "I made Alien collector when I was president of the University of Nebraska-Lincoln Game Dev Club. I was the programmer designer, and composer. From the club and my friends I have a team of artists help me with some of the assets, some assets were also drawn by me.\n\nAlien Collector was my first mobile game in Unity and I decided to stick with google play since it is free and has no microtransitions I have the funding to put the game on the apple play store."
@@ -302,6 +398,15 @@
                     "static/Gamephotos/ripple4.png",
                     "static/Gamephotos/ripple3.png"
                 ],
+                processOptionTitles: [
+                    "Dialogue System"
+                ],
+                processGallery: [
+                    "static/Gamephotos/rippledialogue.gif"
+                ],
+                processGalleryText: [
+                    "Ripple Effects is where I first built my dialogue system. I pretty much use a restructured version of this dialogue system in all the games that need it, Though it usually needs major modifications based on the game. The feature has three main systems to it: \n\n1. The dialogue display: Where text appears with a typewriter effect and has to truncate when it runs out of space, and move the rest of it's text to the next page.\n\n2. The dialogue options: Where the player can select from multiple options that branch the dialogue in different directions. This also has to be able to trigger events in the game.\n\n3. The sound system: where a single character has a sound bank of different clips to play randomly to mimic voices.\n\n\n This system was my first draft and it was before I learned twine, so it's fairly primitive storing it's dialogue text in code, however there really isn't that much dialogue in this game or the other game I used this exact system in Alien Collecter.\n\nHowever newer iterations of this system use twine Scriptable Objects to store dialogue trees. \n\nAs you can see in the GIF the typewriter effect can be cut off by pressing any key. It also speeds up depending on your skipping rate. This was a dynamic feature born from the many playtests I organized of Ripple Effects. The team and I went to high schools to watch classrooms play the game. So many students skipped every dialogue option(even when they knew we were watching, funny enough). \n\nWe had to make important directions  icons and arrows. High school students simply don't want to read directions while playing a game but still got stuck after ignoring crucial instructions. \n\nObviously this is not the players fault, it was our dialogue that was boring."
+                ],
                 bgImage: "static/Gamephotos/Ripplebackground.png",
                 info: "Ripple effects is the first commerical game that I was the Senior Developer for. I was recruited by Cultivate Access a group part of the University of Nebraska-Lincoln Agriculture Department. I have had a hand in making every feature in this game. While the design and core gameplay features were given to me and my team by cultivate access I was allowed to consult and make large design choices with the team. \n\nI organized playtests with our target audience at our local highchools and managed my team to make a more perfect product. The game is finished but is still being updated by the team this year. We are currently working on training understudies to take over after we are gone."
             },
@@ -319,6 +424,14 @@
                     "static/Gamephotos/Menom2.gif",
                     "static/Gamephotos/Menom3.jpg",
                     "static/Gamephotos/Menom4.jpg"
+                ],
+                processOptionTitles: [
+                ],
+                processGallery: [
+                    
+                ],
+                processGalleryText: [
+
                 ],
                 bgImage: "static/Gamephotos/MenomBackdrop.jpg",
                 info: "Powwow Bound was the first game I worked on when I started at Nebraska Public Media. They gave me the task of background NPCs first. I produced to finish it so fast they had to raise the scope of the background npcs to interact with eachother.\n\n Powow Bound is a game made in unity which is my most well known engine as of 2026. It was dificult to get started on a project that was already a year into developement but I figured it out fast."
@@ -339,6 +452,15 @@
                     "static/Gamephotos/civics-screenshot5.gif",
                     "static/Gamephotos/civics-screenshot2.gif"
                 ],
+                processOptionTitles: [
+                    "Drag Feature"
+                ],
+                processGallery: [
+                    "static/Gamephotos/civics-DragFunctions.gif",
+                ],
+                processGalleryText: [
+                    "This is a feature I programmed in the level editor of Civics Scribble. I programmed all of the basic block group movement tools you'd expect to have in any level editor. \n\nIt has a multi-select feature, with a selection you can then click and drag your selection, it also has a single block move and rotate feature. You can also copy, paste or cut. \n\nThe specific feature I’ll walk you through in my process is the drag feature: \n\n\nThe first thing I had to do was interface with the current dragging function that is used to create a multiselection. I had to check whether you were clicking on a block that was already selected. This was surprising hard and it was not a feature everyone agreed on in the office.\n\n The thought was that you could either have the ability to make selections starting on top of a block or if you could have this easy drag feature you were forced to start all multi-selections off of a block in space.(Or have an empty selection, but this was also later overhauled.)\n\n I eventually convinced people after we got playtesting feedback that dragging instantly was worth the tradeoff. \n\n After I detect that you are hovering over a selected object and click I create what I called ghost objects.\n\nThen in the selecting holding method(When you have \"Input.GetMouseButton(0)\") I move the ghost objects based on a center I find by averaging their positions. I already had this code written from a previous feature creating moving platforms.\n\n Finally in the method for mouse up I call a method I wrote called \n\n\"moveBlockDirection(Vector2Int direction)\"\n\n which creates a deep copy of the blocks, deletes the originals and places new blocks in the relative position of of your direction vector. \n\n Afterwards it reselects. But it doesn't open the menu because playtesting revealed players usually were doing these drags really quickly and then would move the menu away to do something else typically."
+                ],
                 bgImage: "static/Gamephotos/CivicsScribblebackdrop.jpg",
                 info: "Civics Scribble was already a year into developement when I was recruited onto the project. I began with implmenting some particle and effects work because Nebraska Public media liked my visual effects in Powow Bound.\n\n I also began work on the level editor they were developing, making the selection tool and the move rotate and delete functions for the tilemap movable objects in theh game. The more difficult task was making a system to implement moving platforms into the level editor. This required me to invent the \"Moving Platform Wizard\". That took the user step by step to making a moving platform and the settings it took it make it."
             },
@@ -355,6 +477,14 @@
                     "static/Gamephotos/ObjectImperm-screenshot-1.jpg",
                     "static/Gamephotos/ObjectImperm-screenshot-2.jpg",
                     "static/Gamephotos/ObjectImperm-screenshot-3.jpg"
+                ],
+                processOptionTitles: [
+                ],
+                processGallery: [
+                    
+                ],
+                processGalleryText: [
+
                 ],
                 bgImage: "static/Gamephotos/ObjectImperm-screenshot-3.jpg",
                 info: "This is a VR game I made in Unity for a class at UNL. I made it in a team of two, me as the developer and Charlie Major as the artist. I was responsible for all the coding and the design. I made a procedural dungeon generator that used non-euclidean geometry tricks to make a dungeon that defies normal spatial logic. I also made a grabbable backpack system to hold items and weapons you find in the dungeon."
@@ -373,6 +503,14 @@
                     "static/Gamephotos/WeepingIntro.jpg",
                     "static/Gamephotos/Weeping2.gif"
                 ],
+                processOptionTitles: [
+                ],
+                processGallery: [
+                    
+                ],
+                processGalleryText: [
+
+                ],
                 bgImage: "static/Gamephotos/weepingbackground.jpg",
                 info: "I made this game on my own as part of a 48 hour game jam hosted by the UNL Game Dev Club of which I was previously president. The game jams theme was \"You are the monster\" and I wanted to make a game where you were a monster that could only move when not being looked at. I was inspired by the weeping angels from doctor who and I wanted to make a game that captured that feeling of creeping around and being scared. I made the environment from scratch using unities terrain tools and I designed the sound and UX as well as the NPC AI and behavior."
             }
@@ -389,8 +527,55 @@
             document.getElementById('game-desc').innerText = data.description;
             document.getElementById('game-link').href = data.link;
             document.getElementById('game-info').innerText = data.info;
+
+            //image
             document.getElementById('game-background').style.backgroundImage = `url('${data.bgImage}')`;
 
+            //process
+            const ProcessContainer = document.getElementById('process-image-gallery');
+
+            for(let i = 0; i < data.processOptionTitles.length; i++) {
+                let title = document.createElement('h3');
+                title.innerText = data.processOptionTitles[i];
+                
+                ProcessContainer.appendChild(title);
+                let dropdownButton = document.createElement('button');
+                dropdownButton.innerText = "V";
+                dropdownButton.className = "drop-down-button";
+                dropdownButton.style.cursor = "pointer"; 
+                dropdownButton.addEventListener('click', () => {
+                    // Toggle the visibility of the next sibling element (the image and text)
+                    const content = dropdownButton.nextElementSibling;
+                    if (content.style.display === "none") {
+                        content.style.display = "block";
+                    } else {
+                        content.style.display = "none";
+                    }
+                });
+                ProcessContainer.appendChild(dropdownButton);
+
+                let contentDiv = document.createElement('div');
+                contentDiv.style.display = "none"; // Start hidden
+
+                let img = document.createElement('img');
+                img.src = data.processGallery[i];
+                img.className = "process-gallery-image";
+                
+                contentDiv.appendChild(img);
+
+                let p = document.createElement('p');
+                p.innerText = data.processGalleryText[i];
+                p.className = "process-text";
+                
+                contentDiv.appendChild(p);
+
+                ProcessContainer.appendChild(contentDiv);
+                //then i want a line at the bottom
+                let line = document.createElement('hr');
+                line.style.width = "80%";
+                line.style.border = "1px solid var(--primary-accent)";
+                ProcessContainer.appendChild(line);
+            }
 
             // Inject Roles
             const rolesContainer = document.getElementById('game-roles');
@@ -413,14 +598,14 @@
                 galleryContainer.appendChild(img);
             });
 
-            // --- NEW LIGHTBOX LOGIC ---
+            // --- LIGHTBOX LOGIC ---
             const lightbox = document.getElementById('lightbox');
             const lightboxImg = document.getElementById('lightbox-img');
             
-            // 1. Grab all the images we just created
+            // Grab all the images I just created
             const galleryImages = document.querySelectorAll('.gallery-img');
 
-            // 2. Loop through them and add a click listener
+            // Loop through them and add a click listener
             galleryImages.forEach(img => {
                 img.addEventListener('click', () => {
                     // Copy the source of the clicked image into the massive lightbox image
