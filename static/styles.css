@@ -381,6 +381,7 @@ img:hover {
     transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1); 
 }
 
+
 .piston-card-wrapper:hover .card.product-card {
     transform: translateY(-50px); 
 }
