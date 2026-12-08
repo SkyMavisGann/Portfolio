@@ -354,6 +354,36 @@
                 ],
                 info: "Mariana was my highschool dream game that I created over the course of 3 years while studying computer science at the University of Nebraska-Lincoln.\n\n I coded Mariana by hand from the ground up to learn gamemaker. The goal was to make a juicy feeling underwater metrovoidvania game that showcases deep sea gigantism.\n\nPersonally I love deep sea gigantism. I love the Magnapinna Squid(what the main squid is based on) and the mystery behind it. I made this game because I was passionate about the topic and I wanted my game idea to come to life. I wanted it to feel good to play and be fun. I wanted to make people feel the awe I felt when learning about deep sea creatures."
             },
+            "crosswords-interface": {
+                title: "Crossword Interface",
+                description: "A codebase for public media to use for uploading their crosswords. Having daily crosswords puzzles with a robust solving system and the ability for a single uploading to credit anyone else in the creation of a crossword.",
+                link: "https://labs.nebraskapublicmedia.org/crosswords",
+                roles: [
+                    "Frontend developer and designer",
+                    "Managed relations between art and programming team"
+                ],
+                gallery: [
+                    "static/Gamephotos/crossword/crosswordsInterface1.png",
+                    "static/Gamephotos/crossword/crosswordsInterface2.png",
+                    "static/Gamephotos/crossword/crosswordsInterface3.png",
+                    "static/Gamephotos/crossword/crosswordsInterface4.png",
+                    "static/Gamephotos/crossword/crosswordsInterface5.png"
+                ],
+                bgImage: "static/Gamephotos/crossword/crosswordsbackground.png",
+                processOptionTitles: [
+                    "Author Sorting system",
+                    "Reset feature"
+                ],
+                processGallery: [
+                    "static/Gamephotos/crossword/crosswordsAuthor.gif",
+                    "static/Gamephotos/crossword/reset.gif"
+                ],
+                processGalleryText: [
+                    "This is a system I created to let users sort by each one of the authors at npm. The original codebase had an account system where each person uploaded their own puzzles. But at NPM we only had one uploader who had to specify each puzzle constructor.\n\nTo make this work I created a system where Madeline our puzzle editor could select each constructor from a dropdown or add any new constructor's name. Then the system formats that selection into the guest constructor field formatted as a string. It also creates a tag specifically with capitalization. Since no other tags allow capitalization we know all captialized tags are names. Normally tags appear under puzzles but in this case we can hide all tags containing capitalization using regex. Then since we know the author of each puzzle we can query the database for all puzzles by that tag.",
+                    "The reset feature was really tricky when coming into this unfamiliar codebase I hadn't worked in before. Not knowing the bulk of what was happening made it a daunting task.\n\n The system uses both local storage and a pull from the database to ensure everything is in order. So in order to reset the progress on a puzzle I had to use Reacts dispatch system and simultaneously clear both of the database and local storage. However we didn't want people to be able to get a new score on their puzzle after their first completition. \n\n So I had to come up with a more complex solution. First I tried simply not letting a timer reset happen at all. So if you refreshed it'd go back to what was saved on the database. But the problem with that is, how do you know if you've completed a puzzle once or not. When do you allow saves to the database? The solution I came up with was saving your first data then when the reset button is clicked creating a new save file called Replays. If the replay file exists save to it only, and keep the original play file to load stats."
+                ],
+                info: "As part of a daily games initative we created a webpage and modified an existing creative commons open source crosswords interace to showcase our daily crosswords."
+            },
             "alien-collector": {
                 title: "Alien Collector",
                 description: "Decorate a space station with 3D printed furniture and props. Aliens will come to visit your station and will offer you 3D printing scrap as an offering to trade for your cows.",

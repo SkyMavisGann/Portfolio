@@ -1,903 +1,1100 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Sky Mavis Gann Portfolio</title>
-    <link rel="stylesheet" href="static/styles.css">
-    
+    <link rel="stylesheet" href="static/styles.css" />
+
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        /* --- Floating Audio Prompt --- */
-        #audio-prompt {
-            /* 1. THE HOVER FIX */
-            position: fixed; /* Rips it out of the document flow so it floats */
-            z-index: 9999; /* Guarantees it sits above absolutely everything else */
-            
-            /* 2. THE CENTERING FIX */
-            bottom: 40px; 
-            left: 50%; /* Moves the left edge of the text to the exact middle of the screen */
-            transform: translateX(-50%); /* Pulls it back to the left by half its own width to perfectly center it */
-            
-            /* 3. YOUR STYLING */
-            color: var(--primary-accent); 
-            font-family: 'RainyHearts', sans-serif; 
-            font-size: 1.5rem;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
-            pointer-events: none; 
-            
-            /* 4. THE ANIMATION LINK */
-            animation: pulse-fade 2s infinite ease-in-out;
-            transition: opacity 0.5s ease-out;
-        }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      /* --- Floating Audio Prompt --- */
+      #audio-prompt {
+        /* 1. THE HOVER FIX */
+        position: fixed; /* Rips it out of the document flow so it floats */
+        z-index: 9999; /* Guarantees it sits above absolutely everything else */
 
-        /* The infinite pulse keyframes */
-        @keyframes pulse-fade {
-            0% { opacity: 0.3; }
-            50% { opacity: 1; }
-            100% { opacity: 0.3; }
-        }
+        /* 2. THE CENTERING FIX */
+        bottom: 40px;
+        left: 50%; /* Moves the left edge of the text to the exact middle of the screen */
+        transform: translateX(
+          -50%
+        ); /* Pulls it back to the left by half its own width to perfectly center it */
 
-        /* The class we will add in JavaScript to make it disappear */
-        #audio-prompt.hidden {
-            opacity: 0;
-        }
-        nav {
-            position: relative; /* Must be relative, fixed, or absolute for z-index to work */
-            z-index: 99999; /* Forces the nav above all rafter and gear hitboxes */
-        }
-        .hero-section {
-            
-            background-image: url('static/billboard2.png');
-            background-size: auto 102%;
-            background-position: center;
-            background-repeat: no-repeat;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 2rem;
-            overflow-y: visible;
-            overflow-x: visible;
-            
-            padding: 6rem 1rem;
-            padding-left: 15%;
-            padding-right: 15%;
-            
-            
-            max-width: 1000px;
-            max-height: auto;
-            margin: 0 auto;
-            margin-top: 10px;
-            position: relative; 
-            image-rendering: pixelated;
-            image-rendering: crisp-edges;
-        }
+        /* 3. YOUR STYLING */
+        color: var(--primary-accent);
+        font-family: "RainyHearts", sans-serif;
+        font-size: 1.5rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+        pointer-events: none;
 
-    .hero-section::before {
+        /* 4. THE ANIMATION LINK */
+        animation: pulse-fade 2s infinite ease-in-out;
+        transition: opacity 0.5s ease-out;
+      }
+
+      /* The infinite pulse keyframes */
+      @keyframes pulse-fade {
+        0% {
+          opacity: 0.3;
+        }
+        50% {
+          opacity: 1;
+        }
+        100% {
+          opacity: 0.3;
+        }
+      }
+
+      /* The class we will add in JavaScript to make it disappear */
+      #audio-prompt.hidden {
+        opacity: 0;
+      }
+      nav {
+        position: relative; /* Must be relative, fixed, or absolute for z-index to work */
+        z-index: 99999; /* Forces the nav above all rafter and gear hitboxes */
+      }
+      .hero-section {
+        background-image: url("static/billboard2.png");
+        background-size: auto 102%;
+        background-position: center;
+        background-repeat: no-repeat;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 2rem;
+        overflow-y: visible;
+        overflow-x: visible;
+
+        padding: 6rem 1rem;
+        padding-left: 15%;
+        padding-right: 15%;
+
+        max-width: 1000px;
+        max-height: auto;
+        margin: 0 auto;
+        margin-top: 10px;
+        position: relative;
+        image-rendering: pixelated;
+        image-rendering: crisp-edges;
+      }
+
+      .hero-section::before {
         content: "";
         position: absolute;
-        
+
         /* Center it perfectly behind the hero content */
         top: 50%;
         left: 50%;
         transform: translate(-50%, -50%);
-        
+
         /* Force it to span the entire monitor screen */
-        width: 100vw; 
+        width: 100vw;
         height: 150px; /* Adjust to the physical height of your sprite */
-        
-        background-image: url('static/Gate.png'); /* Swap for your image */
+
+        background-image: url("static/Gate.png"); /* Swap for your image */
         background-repeat: repeat-x; /* Tiles horizontally across the screen */
         background-size: auto 100%; /* Keeps the pixel art correctly scaled */
-        
+
         image-rendering: pixelated;
         z-index: -1; /* Shoves it behind the profile pic and bio */
-    }
-        /* --- NEW: MODULAR RAFTER & BILLBOARD HEADERS --- */
-        .rafter-header {
-            position: relative;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            margin: 4rem 0 2rem 0; /* Spacing above and below the billboard */
-            padding: 1rem 0;
-            gap: 10px;
-        }
+      }
+      /* --- NEW: MODULAR RAFTER & BILLBOARD HEADERS --- */
+      .rafter-header {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 4rem 0 2rem 0; /* Spacing above and below the billboard */
+        padding: 1rem 0;
+        gap: 10px;
+      }
 
-        /* The Full-Width Beam */
-        .rafter-header::before {
-            content: "";
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 100vw;
-            height: 80px; /* Make this slightly thinner than the hero beam */
-            background-image: url('static/GateSmall.png'); 
-            background-repeat: repeat-x;
-            background-size: auto 100%;
-            image-rendering: pixelated;
-            z-index: -1;
-        }
+      /* The Full-Width Beam */
+      .rafter-header::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 100vw;
+        height: 80px; /* Make this slightly thinner than the hero beam */
+        background-image: url("static/GateSmall.png");
+        background-repeat: repeat-x;
+        background-size: auto 100%;
+        image-rendering: pixelated;
+        z-index: -1;
+      }
 
-        /* The Billboard Panel */
-        .billboard-sign {
-            background-image: url('static/bluePanelLong.png');
-            background-size: 100% 100%; /* Stretches the panel to fit the text exactly */
-            background-position: center;
-            background-repeat: no-repeat;
-            padding: 1.5rem 4rem;
-            color: var(--primary-accent);
-            font-family: 'RainyHearts', sans-serif;
-            text-transform: uppercase;
-            text-shadow: 0 4px 0 rgba(0,0,0,0.8); /* Heavy industrial shadow */
-            image-rendering: pixelated;
-            text-align: center;
-        }
+      /* The Billboard Panel */
+      .billboard-sign {
+        background-image: url("static/bluePanelLong.png");
+        background-size: 100% 100%; /* Stretches the panel to fit the text exactly */
+        background-position: center;
+        background-repeat: no-repeat;
+        padding: 1.5rem 4rem;
+        color: var(--primary-accent);
+        font-family: "RainyHearts", sans-serif;
+        text-transform: uppercase;
+        text-shadow: 0 4px 0 rgba(0, 0, 0, 0.8); /* Heavy industrial shadow */
+        image-rendering: pixelated;
+        text-align: center;
+      }
 
-        /* Adjust font sizes based on if it's a main section or subsection */
-        .billboard-sign h2 { font-size: 3.5rem; letter-spacing: 2px; }
-        .billboard-sign h3 { font-size: 2.5rem; letter-spacing: 1px; }
-        /* ----------------------------------------------- */
-/* --- ABOUT SECTION LAYOUT --- */
-        
-        /* Spread the two billboards apart on desktop */
-        .about-rafter {
-            gap: 4rem; 
-        }
+      /* Adjust font sizes based on if it's a main section or subsection */
+      .billboard-sign h2 {
+        font-size: 3.5rem;
+        letter-spacing: 2px;
+      }
+      .billboard-sign h3 {
+        font-size: 2.5rem;
+        letter-spacing: 1px;
+      }
+      /* ----------------------------------------------- */
+      /* --- ABOUT SECTION LAYOUT --- */
 
-        /* Force the photo billboard to remain a square */
-        .photo-billboard {
-            width: 300px;
-            height: 300px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            /* Reduce padding so the image actually has room to breathe */
-            padding: 2rem; 
-        }
+      /* Spread the two billboards apart on desktop */
+      .about-rafter {
+        gap: 4rem;
+      }
 
-        .text-billboard {
-            max-width: 500px;
-            height: auto;
-            overflow-wrap: break-word;
-            padding: 3rem 2.5rem;
-        }
+      /* Force the photo billboard to remain a square */
+      .photo-billboard {
+        width: 300px;
+        height: 300px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        /* Reduce padding so the image actually has room to breathe */
+        padding: 2rem;
+      }
 
-        .aboutParagraph {
-            font-family: sans-serif;
-            font-size: large;
-            color: white;
-            text-transform: none;
-            text-align: center; 
-        }
+      .text-billboard {
+        max-width: 500px;
+        height: auto;
+        overflow-wrap: break-word;
+        padding: 3rem 2.5rem;
+      }
 
-        /* Image styling and the Winking Hover */
-        .profile-img {
-            max-width: 70%;
-            height: auto;
-            border-radius: 10px;
-            transition: all 300ms ease-in-out;
-            /* Ensures the image doesn't stretch weirdly */
-            object-fit: contain; 
-            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-        }
+      .aboutParagraph {
+        font-family: sans-serif;
+        font-size: large;
+        color: white;
+        text-transform: none;
+        text-align: center;
+      }
 
-        .profile-img:hover {
-            content: url("static/Snapchat-2116940027PixelartWink.png");
-            transform: scale(1.05); /* Gives it a slight physical 'pop' on hover */
-        }
-        /* --- Interlocking Gear Demonstration --- */
-        .gear-system {
-            position: absolute;
-            bottom: -20px;
-            right: -20px;
-            display: flex;
-            align-items: center;
-        }
+      /* Image styling and the Winking Hover */
+      .profile-img {
+        max-width: 70%;
+        height: auto;
+        border-radius: 10px;
+        transition: all 300ms ease-in-out;
+        /* Ensures the image doesn't stretch weirdly */
+        object-fit: contain;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      }
 
-        .gear {
-            position: absolute;
-            width: 180px;
-            height: 180px;
-            /* Using a placeholder image - replace with your single static gear sprite */
-            background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Gear_icon_black.svg/200px-Gear_icon_black.svg.png');
-            background-size: cover;
-            image-rendering: pixelated;
-            image-rendering: crisp-edges;
-        }
+      .profile-img:hover {
+        content: url("static/Snapchat-2116940027PixelartWink.png");
+        transform: scale(1.05); /* Gives it a slight physical 'pop' on hover */
+      }
+      /* --- Interlocking Gear Demonstration --- */
+      .gear-system {
+        position: absolute;
+        bottom: -20px;
+        right: -20px;
+        display: flex;
+        align-items: center;
+      }
 
-        /* Offset the second gear slightly so the teeth mesh */
-        .gear.secondary {
-            width: 60px;
-            height: 60px;
-            margin-left: -15px; /* Pulls it into the first gear */
-            transform: rotate(15deg); /* Offsets the starting angle to fit the teeth */
-        }
+      .gear {
+        position: absolute;
+        width: 180px;
+        height: 180px;
+        /* Using a placeholder image - replace with your single static gear sprite */
+        background-image: url("https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Gear_icon_black.svg/200px-Gear_icon_black.svg.png");
+        background-size: cover;
+        image-rendering: pixelated;
+        image-rendering: crisp-edges;
+      }
 
+      /* Offset the second gear slightly so the teeth mesh */
+      .gear.secondary {
+        width: 60px;
+        height: 60px;
+        margin-left: -15px; /* Pulls it into the first gear */
+        transform: rotate(
+          15deg
+        ); /* Offsets the starting angle to fit the teeth */
+      }
 
+      .rafter-header-contact {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 4rem 0 2rem 0; /* Spacing above and below the billboard */
+        padding: 1rem 0;
+      }
 
+      /* The Full-Width Beam */
+      .rafter-header-contact::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 100vw;
+        height: 180px; /* Make this slightly thinner than the hero beam */
+        background-image: url("static/Gate.png");
+        background-repeat: repeat-x;
+        background-size: auto 100%;
+        image-rendering: pixelated;
+        z-index: -1;
+      }
 
-        .rafter-header-contact {
-            position: relative;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            margin: 4rem 0 2rem 0; /* Spacing above and below the billboard */
-            padding: 1rem 0;
-        }
+      /* --- 2. THE CONTACT PANEL --- */
+      .contact-panel {
+        background-image: url("static/bluePanelLong.png");
+        background-size: 100% 100%;
+        background-position: center;
+        background-repeat: no-repeat;
 
-        /* The Full-Width Beam */
-        .rafter-header-contact::before {
-            content: "";
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 100vw;
-            height: 180px; /* Make this slightly thinner than the hero beam */
-            background-image: url('static/Gate.png'); 
-            background-repeat: repeat-x;
-            background-size: auto 100%;
-            image-rendering: pixelated;
-            z-index: -1;
-        }
+        /* Sizing and Centering */
+        max-width: 900px;
+        margin: 0 auto 4rem auto;
+        padding: 3rem 4rem;
 
-        /* --- 2. THE CONTACT PANEL --- */
-        .contact-panel {
-            background-image: url('static/bluePanelLong.png');
-            background-size: 100% 100%;
-            background-position: center;
-            background-repeat: no-repeat;
-            
-            /* Sizing and Centering */
-            max-width: 900px;
-            margin: 0 auto 4rem auto;
-            padding: 3rem 4rem;
-            
-            /* Flexbox layout to put links on left, message form on right */
-            display: flex;
-            flex-wrap: wrap; 
-            gap: 4rem;
-            
-            color: white;
-            font-family: 'RainyHearts', sans-serif;
-            image-rendering: pixelated;
-            position: relative;
-            z-index: 2;
-        }
+        /* Flexbox layout to put links on left, message form on right */
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4rem;
 
-        .contact-links {
-            flex: 1; /* Takes up half the billboard */
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
-            min-width: 250px;
-            justify-content: center;
-        }
+        color: white;
+        font-family: "RainyHearts", sans-serif;
+        image-rendering: pixelated;
+        position: relative;
+        z-index: 2;
+      }
 
-        .social-row {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            font-size: 1.8rem;
-            text-shadow: 0 4px 0 rgba(0,0,0,0.8);
-            text-decoration: none;
-            color: white;
-            transition: transform 0.2s, color 0.2s;
-        }
+      .contact-links {
+        flex: 1; /* Takes up half the billboard */
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        min-width: 250px;
+        justify-content: center;
+      }
 
-        /* Interactive hover effect for the links */
-        .social-row:hover {
-            transform: translateX(10px);
-            color: var(--primary-accent); 
-        }
+      .social-row {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        font-size: 1.8rem;
+        text-shadow: 0 4px 0 rgba(0, 0, 0, 0.8);
+        text-decoration: none;
+        color: white;
+        transition:
+          transform 0.2s,
+          color 0.2s;
+      }
 
-        .social-icon {
-            width: 40px;
-            height: 40px;
-            object-fit: contain;
-            image-rendering: pixelated;
-            /* Optional: Adds a dark background box to icons so they pop */
-            background-color: rgba(0,0,0,0.4);
-            border-radius: 4px;
-            padding: 4px;
-        }
+      /* Interactive hover effect for the links */
+      .social-row:hover {
+        transform: translateX(10px);
+        color: var(--primary-accent);
+      }
 
-        /* The Blueprint Placeholder for the future message sender */
-        .message-placeholder {
-            flex: 1; /* Takes up the other half */
-            min-width: 300px;
-            
-            /* Blueprint styling */
-            border: 2px dashed rgba(255, 255, 255, 0.4);
-            background-color: rgba(0, 0, 0, 0.2);
-            padding: 2rem;
-            
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            text-shadow: 0 2px 0 rgba(0,0,0,0.8);
-        }
+      .social-icon {
+        width: 40px;
+        height: 40px;
+        object-fit: contain;
+        image-rendering: pixelated;
+        /* Optional: Adds a dark background box to icons so they pop */
+        background-color: rgba(0, 0, 0, 0.4);
+        border-radius: 4px;
+        padding: 4px;
+      }
 
-        .message-placeholder h3 {
-            font-size: 2rem;
-            margin-bottom: 1rem;
-            color: var(--primary-accent);
-        }
-        /* --- ACTIVE TERMINAL STYLING --- */
-        .message-terminal {
-            flex: 1;
-            min-width: 300px;
-            display: flex;
-            flex-direction: column;
-            text-align: left; /* Aligns text cleanly for forms */
-        }
+      /* The Blueprint Placeholder for the future message sender */
+      .message-placeholder {
+        flex: 1; /* Takes up the other half */
+        min-width: 300px;
 
-        .message-terminal h3 {
-            font-size: 2rem;
-            margin-bottom: 1.5rem;
-            color: var(--primary-accent);
-            text-align: center;
-        }
+        /* Blueprint styling */
+        border: 2px dashed rgba(255, 255, 255, 0.4);
+        background-color: rgba(0, 0, 0, 0.2);
+        padding: 2rem;
 
-        #transmission-form {
-            display: flex;
-            flex-direction: column;
-            gap: 1.2rem;
-        }
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        text-shadow: 0 2px 0 rgba(0, 0, 0, 0.8);
+      }
 
-        .input-group {
-            display: flex;
-            flex-direction: column;
-            gap: 0.3rem;
-        }
+      .message-placeholder h3 {
+        font-size: 2rem;
+        margin-bottom: 1rem;
+        color: var(--primary-accent);
+      }
+      /* --- ACTIVE TERMINAL STYLING --- */
+      .message-terminal {
+        flex: 1;
+        min-width: 300px;
+        display: flex;
+        flex-direction: column;
+        text-align: left; /* Aligns text cleanly for forms */
+      }
 
-        #transmission-form label {
-            font-size: 1.2rem;
-            color: white;
-            text-shadow: 1px 1px 0px rgba(0,0,0,0.8);
-        }
+      .message-terminal h3 {
+        font-size: 2rem;
+        margin-bottom: 1.5rem;
+        color: var(--primary-accent);
+        text-align: center;
+      }
 
-        #transmission-form input,
-        #transmission-form textarea {
-            width: 100%;
-            padding: 0.8rem;
-            background-color: rgba(0, 0, 0, 0.4); /* Dark inset look */
-            border: 2px solid #555;
-            color: white;
-            font-family: 'Nokia', sans-serif;
-            border-radius: 2px;
-            outline: none;
-            transition: all 0.3s ease;
-            box-shadow: inset 0 2px 4px rgba(0,0,0,0.6);
-        }
+      #transmission-form {
+        display: flex;
+        flex-direction: column;
+        gap: 1.2rem;
+      }
 
-        /* Hover & Focus states for inputs */
-        #transmission-form input:focus,
-        #transmission-form textarea:focus {
-            border-color: var(--primary-accent);
-            background-color: rgba(0, 0, 0, 0.6);
-        }
+      .input-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
+      }
 
-        .transmit-btn {
-            width: 100%;
-            height: 50px;
-            margin: 10px 0 0 0;
-            font-size: 1.5rem;
-        }
+      #transmission-form label {
+        font-size: 1.2rem;
+        color: white;
+        text-shadow: 1px 1px 0px rgba(0, 0, 0, 0.8);
+      }
 
-        #form-status {
-            display: none;
-            text-align: center;
-            font-size: 1.2rem;
-            margin-top: 10px;
-            padding: 10px;
-            border-radius: 2px;
-        }
+      #transmission-form input,
+      #transmission-form textarea {
+        width: 100%;
+        padding: 0.8rem;
+        background-color: rgba(0, 0, 0, 0.4); /* Dark inset look */
+        border: 2px solid #555;
+        color: white;
+        font-family: "Nokia", sans-serif;
+        border-radius: 2px;
+        outline: none;
+        transition: all 0.3s ease;
+        box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.6);
+      }
 
-        .product-card h3 {
-            color: var(--primary-accent);
-            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
-        }
+      /* Hover & Focus states for inputs */
+      #transmission-form input:focus,
+      #transmission-form textarea:focus {
+        border-color: var(--primary-accent);
+        background-color: rgba(0, 0, 0, 0.6);
+      }
 
+      .transmit-btn {
+        width: 100%;
+        height: 50px;
+        margin: 10px 0 0 0;
+        font-size: 1.5rem;
+      }
+
+      #form-status {
+        display: none;
+        text-align: center;
+        font-size: 1.2rem;
+        margin-top: 10px;
+        padding: 10px;
+        border-radius: 2px;
+      }
+
+      .product-card h3 {
+        color: var(--primary-accent);
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+      }
     </style>
-    <link rel="stylesheet" href="static/stylesMobile.css?v=2.0">
-</head>
-<body>
-    
+    <link rel="stylesheet" href="static/stylesMobile.css?v=2.0" />
+  </head>
+  <body>
     <!-- audio stuff -->
     <audio id="gear-sound" src="static/sounds/Click.mp3" preload="auto"></audio>
-    <audio id="phumatic-sound" src="static/sounds/industrialPhumatics.mp3" preload="auto"></audio>
-    <audio id="phumaticRel-sound" src="static/sounds/release.mp3" preload="auto"></audio>
+    <audio
+      id="phumatic-sound"
+      src="static/sounds/industrialPhumatics.mp3"
+      preload="auto"
+    ></audio>
+    <audio
+      id="phumaticRel-sound"
+      src="static/sounds/release.mp3"
+      preload="auto"
+    ></audio>
     <div id="audio-prompt">Click anywhere to enable sound</div>
-    
+
     <nav>
-        <a href="index.html#aboutme">About</a>
-        <a href="index.html#published-games">Games</a>
-        <a href="index.html#contact">Contact</a>
+      <a href="index.html#aboutme">About</a>
+      <a href="index.html#published-games">Games</a>
+      <a href="index.html#contact">Contact</a>
     </nav>
 
-    
     <div class="top-gear-container">
-        <div class="gear scroll-gear-1" style="background-image: url('static/GearBig.png');
-        right: -100px;
-        bottom: -50px;
-        z-index: 1001;"></div>
-        <div class="gear scroll-gear-2" style="background-image: url('static/GearBig.png');
-        right: -20px;
-        bottom: 0px; 
-        z-index: 1000; "></div>
+      <div
+        class="gear scroll-gear-1"
+        style="
+          background-image: url(&quot;static/GearBig.png&quot;);
+          right: -100px;
+          bottom: -50px;
+          z-index: 1001;
+        "
+      ></div>
+      <div
+        class="gear scroll-gear-2"
+        style="
+          background-image: url(&quot;static/GearBig.png&quot;);
+          right: -20px;
+          bottom: 0px;
+          z-index: 1000;
+        "
+      ></div>
     </div>
     <section id="about" class="hero-section">
-
-        <div class="hero-text">
-            <h1 id="main-title">Sky Mavis Gann</h1>
-            <p style="text-align: center;">Game Programmer and Designer</p>
-        </div>
-
-       
+      <div class="hero-text">
+        <h1 id="main-title">Sky Mavis Gann</h1>
+        <p style="text-align: center">Game Programmer and Designer</p>
+      </div>
     </section>
 
     <section id="aboutme">
-         <div class="rafter-header about-rafter">
-            
-            <div class="billboard-sign photo-billboard">
-                <div class="aboutParagraph">
-                    <img src="static/Snapchat-2116940027Pixelart.png" alt="Photo of me" class="profile-img"> 
-                </div>
-            </div>
-            
-            <div class="billboard-sign text-billboard">
-                <h2>About Me</h2>
-                <div class="aboutParagraph">
-                    <p>I'm a Software Engineer with 2 years of professional experience in industry and 5 years in platforms the Unity, GameMaker, Godot, and Unreal. </p>
-                    <br>
-                    <p>I've worked as the lead developer in projects such as the University of Nebraska-Lincoln's Ripple Effects 2024-2026 and as an additional programmer at Nebraska Public Media for games like Powwow Bound and Civics Scribble since 2025.</p>
-                    <br>
-                    <p>Bachlor's in Computer Science degree obtained from the University of Nebraska-Lincoln with classes like Prototyping in Unity, Exploring Vr Worlds, and Advanced Game Programming.</p>
-                </div>
-            </div>
-            
+      <div class="rafter-header about-rafter">
+        <div class="billboard-sign photo-billboard">
+          <div class="aboutParagraph">
+            <img
+              src="static/Snapchat-2116940027Pixelart.png"
+              alt="Photo of me"
+              class="profile-img"
+            />
+          </div>
         </div>
+
+        <div class="billboard-sign text-billboard">
+          <h2>About Me</h2>
+          <div class="aboutParagraph">
+            <p>
+              I'm a Software Engineer with 2 years of professional experience in
+              industry and 5 years in platforms the Unity, GameMaker, Godot, and
+              Unreal.
+            </p>
+            <br />
+            <p>
+              I've worked as the lead developer in projects such as the
+              University of Nebraska-Lincoln's Ripple Effects 2024-2026 and as
+              an additional programmer at Nebraska Public Media for games like
+              Powwow Bound and Civics Scribble since 2025.
+            </p>
+            <br />
+            <p>
+              Bachlor's in Computer Science degree obtained from the University
+              of Nebraska-Lincoln with classes like Prototyping in Unity,
+              Exploring Vr Worlds, and Advanced Game Programming.
+            </p>
+          </div>
+        </div>
+      </div>
     </section>
-<section id="published-games">
-        
-        <div class="rafter-header">
-            <div class="billboard-sign">
-                <h2>Published Games</h2>
-            </div>
-            
+    <section id="published-games">
+      <div class="rafter-header">
+        <div class="billboard-sign">
+          <h2>Published Games</h2>
         </div>
+      </div>
 
-        <div class="rafter-header">
-            <div class="billboard-sign">
-                <h3>Commercial Work</h3>
-            </div>
-            <div class="top-gear-container">
-                <div class="gear scroll-gear-1" style="background-image: url('static/GearBig.png');
-                    right: -100px;
-                    bottom: 0px;
-                    z-index: 1001;">
-                </div>
-                
-            </div>
+      <div class="rafter-header">
+        <div class="billboard-sign">
+          <h3>Commercial Work</h3>
         </div>
-        
-        <div class="projects-grid">
-
-            
-            <a href="game.html?id=ripple-effects" style="text-decoration: none; color: inherit;" class="piston-card-wrapper">
-
-                
-                <div class="piston-sprite"></div>
-                <div class="pistonGear-sprite"></div>
-
-                <div class="piston-spriteRight"></div>
-                <div class="pistonGear-spriteRight"></div>
-                <div class="card product-card">
-                    <h3>Ripple Effects | Unity | 2024-2026</h3>
-                    <p class="line-clamp-2">Lead Developer | University of Nebraska-Lincoln Ag Department</p>
-                    <img src="static/Gamephotos/RippleEffectBanner.png" alt="Ripple Effect Photo">
-                </div>
-            </a>
-            <a href="game.html?id=powow-bound" style="text-decoration: none; color: inherit;" class="piston-card-wrapper">
-                <div class="piston-sprite"></div>
-                <div class="pistonGear-sprite"></div>
-
-                <div class="piston-spriteRight"></div>
-                <div class="pistonGear-spriteRight"></div>
-                
-                <div class="card product-card">
-                    <h3>Powwow Bound | Unity | 2025-2026</h3>
-                    <p class="line-clamp-2">Programmer | Nebraska Public Media</p>
-                    <img src="static/Gamephotos/PowowBound.jpg" alt="Powwow Bound Photo">
-                </div>
-            </a>
-            <a href="game.html?id=civics-scribble" style="text-decoration: none; color: inherit;" class="piston-card-wrapper">
-
-                <div class="piston-sprite"></div>
-                <div class="pistonGear-sprite"></div>
-
-                <div class="piston-spriteRight"></div>
-                <div class="pistonGear-spriteRight"></div>
-                <div class="card product-card">
-                    <h3>Civics Scribble | Unity | 2025-present</h3>
-                    <p class="line-clamp-2">Programmer | Nebraska Public Media</p>
-                    <img src="static/Gamephotos/CivicsScribbleBanner.jpg" alt="Civics Scribble Photo">
-                </div>
-            </a>
+        <div class="top-gear-container">
+          <div
+            class="gear scroll-gear-1"
+            style="
+              background-image: url(&quot;static/GearBig.png&quot;);
+              right: -100px;
+              bottom: 0px;
+              z-index: 1001;
+            "
+          ></div>
         </div>
+      </div>
 
-        <div class="rafter-header">
-            <div class="billboard-sign">
-                <h3>Solo Projects</h3>
-            </div>
-            <div class="top-gear-container">
-                <div class="gear scroll-gear-1" style="background-image: url('static/GearBig.png');
-                    right: -100px;
-                    bottom: 0px;
-                    z-index: 1001;">
-                </div>
-                
-            </div>
+      <div class="projects-grid">
+        <a
+          href="game.html?id=crosswords-interface"
+          style="text-decoration: none; color: inherit"
+          class="piston-card-wrapper"
+        >
+          <div class="piston-sprite"></div>
+          <div class="pistonGear-sprite"></div>
+
+          <div class="piston-spriteRight"></div>
+          <div class="pistonGear-spriteRight"></div>
+          <div class="card product-card">
+            <h3>Crosswords Interface | React | 2026</h3>
+            <p class="line-clamp-2">
+              Front End Developer | Nebraska Public Media
+            </p>
+            <img
+              src="static/Gamephotos/crossword/chrome_qVfIAxYwYw.png"
+              alt="crosswords Photo"
+            />
+          </div>
+        </a>
+        <a
+          href="game.html?id=ripple-effects"
+          style="text-decoration: none; color: inherit"
+          class="piston-card-wrapper"
+        >
+          <div class="piston-sprite"></div>
+          <div class="pistonGear-sprite"></div>
+
+          <div class="piston-spriteRight"></div>
+          <div class="pistonGear-spriteRight"></div>
+          <div class="card product-card">
+            <h3>Ripple Effects | Unity | 2024-2026</h3>
+            <p class="line-clamp-2">
+              Lead Developer | University of Nebraska-Lincoln Ag Department
+            </p>
+            <img
+              src="static/Gamephotos/RippleEffectBanner.png"
+              alt="Ripple Effect Photo"
+            />
+          </div>
+        </a>
+        <a
+          href="game.html?id=powow-bound"
+          style="text-decoration: none; color: inherit"
+          class="piston-card-wrapper"
+        >
+          <div class="piston-sprite"></div>
+          <div class="pistonGear-sprite"></div>
+
+          <div class="piston-spriteRight"></div>
+          <div class="pistonGear-spriteRight"></div>
+
+          <div class="card product-card">
+            <h3>Powwow Bound | Unity | 2025-2026</h3>
+            <p class="line-clamp-2">Programmer | Nebraska Public Media</p>
+            <img
+              src="static/Gamephotos/PowowBound.jpg"
+              alt="Powwow Bound Photo"
+            />
+          </div>
+        </a>
+        <a
+          href="game.html?id=civics-scribble"
+          style="text-decoration: none; color: inherit"
+          class="piston-card-wrapper"
+        >
+          <div class="piston-sprite"></div>
+          <div class="pistonGear-sprite"></div>
+
+          <div class="piston-spriteRight"></div>
+          <div class="pistonGear-spriteRight"></div>
+          <div class="card product-card">
+            <h3>Civics Scribble | Unity | 2025-present</h3>
+            <p class="line-clamp-2">Programmer | Nebraska Public Media</p>
+            <img
+              src="static/Gamephotos/CivicsScribbleBanner.jpg"
+              alt="Civics Scribble Photo"
+            />
+          </div>
+        </a>
+      </div>
+
+      <div class="rafter-header">
+        <div class="billboard-sign">
+          <h3>Solo Projects</h3>
         </div>
-
-        <div class="projects-grid">
-            <a href="game.html?id=mariana" style="text-decoration: none; color: inherit;" class="piston-card-wrapper">
-
-                <div class="piston-sprite"></div>
-                <div class="pistonGear-sprite"></div>
-
-                <div class="piston-spriteRight"></div>
-                <div class="pistonGear-spriteRight"></div>
-                <div class="card product-card">
-                    <h3>Mariana | GameMaker | 2021-2024</h3>
-                    <p class="line-clamp-2">Solo Developer</p>
-                    <img src="static/Gamephotos/MarianaBanner.png" alt="Mariana Photo">
-                </div>
-            </a>
-            <a href="game.html?id=alien-collector" style="text-decoration: none; color: inherit;" class="piston-card-wrapper">
-
-                <div class="piston-sprite"></div>
-                <div class="pistonGear-sprite"></div>
-
-                <div class="piston-spriteRight"></div>
-                <div class="pistonGear-spriteRight"></div>
-                <div class="card product-card">
-                    <h3>Alien Collector | Unity | 2024-2026</h3>
-                    <p class="line-clamp-2">Lead Developer | UNL Game Dev Club</p>
-                    <img src="static/Gamephotos/AlienCollectorBanner.png" alt="Alien Collector Photo">
-                </div>
-            </a>
+        <div class="top-gear-container">
+          <div
+            class="gear scroll-gear-1"
+            style="
+              background-image: url(&quot;static/GearBig.png&quot;);
+              right: -100px;
+              bottom: 0px;
+              z-index: 1001;
+            "
+          ></div>
         </div>
+      </div>
+
+      <div class="projects-grid">
+        <a
+          href="game.html?id=mariana"
+          style="text-decoration: none; color: inherit"
+          class="piston-card-wrapper"
+        >
+          <div class="piston-sprite"></div>
+          <div class="pistonGear-sprite"></div>
+
+          <div class="piston-spriteRight"></div>
+          <div class="pistonGear-spriteRight"></div>
+          <div class="card product-card">
+            <h3>Mariana | GameMaker | 2021-2024</h3>
+            <p class="line-clamp-2">Solo Developer</p>
+            <img
+              src="static/Gamephotos/MarianaBanner.png"
+              alt="Mariana Photo"
+            />
+          </div>
+        </a>
+        <a
+          href="game.html?id=alien-collector"
+          style="text-decoration: none; color: inherit"
+          class="piston-card-wrapper"
+        >
+          <div class="piston-sprite"></div>
+          <div class="pistonGear-sprite"></div>
+
+          <div class="piston-spriteRight"></div>
+          <div class="pistonGear-spriteRight"></div>
+          <div class="card product-card">
+            <h3>Alien Collector | Unity | 2024-2026</h3>
+            <p class="line-clamp-2">Lead Developer | UNL Game Dev Club</p>
+            <img
+              src="static/Gamephotos/AlienCollectorBanner.png"
+              alt="Alien Collector Photo"
+            />
+          </div>
+        </a>
+      </div>
     </section>
     <section id="contact">
-        
-        <div class="rafter-header">
-            <div class="billboard-sign">
-                <h2>Contact Me</h2>
-            </div>
+      <div class="rafter-header">
+        <div class="billboard-sign">
+          <h2>Contact Me</h2>
         </div>
-        <div class="rafter-header-contact">
-            <div class="contact-panel">
-            
-                <div class="contact-links">
-                    <a href="https://github.com/SkyMavisGann" target="_blank" class="social-row">
-                        <img src="static/icons/github.png" alt="GitHub" class="social-icon">
-                        <span>GitHub</span>
-                    </a>
-                    
-                    <a href="https://linkedin.com/in/sky-gann-48aab43a7" target="_blank" class="social-row">
-                        <img src="static/icons/linkedin.png" alt="LinkedIn" class="social-icon">
-                        <span>Linkedin</span>
-                    </a>
-                    
-                    <a href="https://instagram.com/SkyMavisGann" target="_blank" class="social-row">
-                        <img src="static/icons/instagram.png" alt="Instagram" class="social-icon">
-                        <span>Instagram</span>
-                    </a>
+      </div>
+      <div class="rafter-header-contact">
+        <div class="contact-panel">
+          <div class="contact-links">
+            <a
+              href="https://github.com/SkyMavisGann"
+              target="_blank"
+              class="social-row"
+            >
+              <img
+                src="static/icons/github.png"
+                alt="GitHub"
+                class="social-icon"
+              />
+              <span>GitHub</span>
+            </a>
 
-                    <a href="mailto:skymavisgann@gmail.com" class="social-row">
-                        <img src="static/icons/gmail.png" alt="Email" class="social-icon">
-                        <span>Gmail</span>
-                    </a>
-                </div>
+            <a
+              href="https://linkedin.com/in/sky-gann-48aab43a7"
+              target="_blank"
+              class="social-row"
+            >
+              <img
+                src="static/icons/linkedin.png"
+                alt="LinkedIn"
+                class="social-icon"
+              />
+              <span>Linkedin</span>
+            </a>
 
-                <div class="message-terminal">
-                <h3>Direct Messaging</h3>
-                
-                <form id="transmission-form" action="https://formspree.io/f/mjgzrydr" method="POST">
-                    
-                    <div class="input-group">
-                        <input type="text" id="name" name="name" required placeholder="Enter Name">
-                    </div>
+            <a
+              href="https://instagram.com/SkyMavisGann"
+              target="_blank"
+              class="social-row"
+            >
+              <img
+                src="static/icons/instagram.png"
+                alt="Instagram"
+                class="social-icon"
+              />
+              <span>Instagram</span>
+            </a>
 
-                    <div class="input-group">
-                        <input type="email" id="email" name="email" required placeholder="Enter Email">
-                    </div>
+            <a href="mailto:skymavisgann@gmail.com" class="social-row">
+              <img
+                src="static/icons/gmail.png"
+                alt="Email"
+                class="social-icon"
+              />
+              <span>Gmail</span>
+            </a>
+          </div>
 
-                    <div class="input-group">
-                        <textarea id="message" name="message" rows="4" required placeholder="Enter message..."></textarea>
-                    </div>
+          <div class="message-terminal">
+            <h3>Direct Messaging</h3>
 
-                    <button type="submit" class="transmit-btn">Send!</button>
-                    <p id="form-status"></p>
-                </form>
-            </div>
+            <form
+              id="transmission-form"
+              action="https://formspree.io/f/mjgzrydr"
+              method="POST"
+            >
+              <div class="input-group">
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  required
+                  placeholder="Enter Name"
+                />
+              </div>
 
-            </div>
+              <div class="input-group">
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  required
+                  placeholder="Enter Email"
+                />
+              </div>
+
+              <div class="input-group">
+                <textarea
+                  id="message"
+                  name="message"
+                  rows="4"
+                  required
+                  placeholder="Enter message..."
+                ></textarea>
+              </div>
+
+              <button type="submit" class="transmit-btn">Send!</button>
+              <p id="form-status"></p>
+            </form>
+          </div>
         </div>
-        
+      </div>
     </section>
     <section id="other-projects">
-        
-        <div class="rafter-header">
-            <div class="billboard-sign">
-                <h2>Other Projects</h2>
-            </div>
+      <div class="rafter-header">
+        <div class="billboard-sign">
+          <h2>Other Projects</h2>
         </div>
-        
-        <div class="projects-grid">
-            <a href="game.html?id=object-imperm" style="text-decoration: none; color: inherit;" class="piston-card-wrapper">
+      </div>
 
-                <div class="piston-sprite"></div>
-                <div class="pistonGear-sprite"></div>
+      <div class="projects-grid">
+        <a
+          href="game.html?id=object-imperm"
+          style="text-decoration: none; color: inherit"
+          class="piston-card-wrapper"
+        >
+          <div class="piston-sprite"></div>
+          <div class="pistonGear-sprite"></div>
 
-                <div class="piston-spriteRight"></div>
-                <div class="pistonGear-spriteRight"></div>
-                <div class="card product-card">
-                    <h3>Object Impermanence | Unity | 2023-2024</h3>
-                    <p class="line-clamp-2">Solo Developer | UNL Virtual Reality Course</p>
-                    <img src="static/Gamephotos/ObjectImpermLogo.png" alt="Object Impermanence Photo">
-                </div>
-            </a>
-            <a href="game.html?id=weeping-angel-sim" style="text-decoration: none; color: inherit;" class="piston-card-wrapper">
+          <div class="piston-spriteRight"></div>
+          <div class="pistonGear-spriteRight"></div>
+          <div class="card product-card">
+            <h3>Object Impermanence | Unity | 2023-2024</h3>
+            <p class="line-clamp-2">
+              Solo Developer | UNL Virtual Reality Course
+            </p>
+            <img
+              src="static/Gamephotos/ObjectImpermLogo.png"
+              alt="Object Impermanence Photo"
+            />
+          </div>
+        </a>
+        <a
+          href="game.html?id=weeping-angel-sim"
+          style="text-decoration: none; color: inherit"
+          class="piston-card-wrapper"
+        >
+          <div class="piston-sprite"></div>
+          <div class="pistonGear-sprite"></div>
 
-                <div class="piston-sprite"></div>
-                <div class="pistonGear-sprite"></div>
-
-                <div class="piston-spriteRight"></div>
-                <div class="pistonGear-spriteRight"></div>
-                <div class="card product-card">
-                    <h3>Weeping Angel Simulator | Unity | 2024</h3>
-                    <p class="line-clamp-2">Solo Developer | UNL Game Dev Club</p>
-                    <img src="static/Gamephotos/weeping.jpg" alt="Weeping Angel Simulator Photo">
-                </div>
-            </a>
-        </div>
+          <div class="piston-spriteRight"></div>
+          <div class="pistonGear-spriteRight"></div>
+          <div class="card product-card">
+            <h3>Weeping Angel Simulator | Unity | 2024</h3>
+            <p class="line-clamp-2">Solo Developer | UNL Game Dev Club</p>
+            <img
+              src="static/Gamephotos/weeping.jpg"
+              alt="Weeping Angel Simulator Photo"
+            />
+          </div>
+        </a>
+      </div>
     </section>
 
     <div class="parallax-container">
-        <div class="parallax-layer" data-speed="0.05" style="background-image: url('static/FreeIndustrialZoneTileset/2Background/1.png');"></div>
-        
-        <div class="parallax-layer" data-speed="0.1" style="background-image: url('static/FreeIndustrialZoneTileset/2Background/2.png');"></div>
-        
-        <div class="parallax-layer" data-speed="0.15" style="background-image: url('static/FreeIndustrialZoneTileset/2Background/3.png');"></div>
-        
-        <div class="parallax-layer" data-speed="0.2" style="background-image: url('static/FreeIndustrialZoneTileset/2Background/4.png');"></div>
-        
-        <div class="parallax-layer" data-speed="0.3" style="background-image: url('static/FreeIndustrialZoneTileset/2Background/5.png');"></div>
+      <div
+        class="parallax-layer"
+        data-speed="0.05"
+        style="
+          background-image: url(&quot;static/FreeIndustrialZoneTileset/2Background/1.png&quot;);
+        "
+      ></div>
+
+      <div
+        class="parallax-layer"
+        data-speed="0.1"
+        style="
+          background-image: url(&quot;static/FreeIndustrialZoneTileset/2Background/2.png&quot;);
+        "
+      ></div>
+
+      <div
+        class="parallax-layer"
+        data-speed="0.15"
+        style="
+          background-image: url(&quot;static/FreeIndustrialZoneTileset/2Background/3.png&quot;);
+        "
+      ></div>
+
+      <div
+        class="parallax-layer"
+        data-speed="0.2"
+        style="
+          background-image: url(&quot;static/FreeIndustrialZoneTileset/2Background/4.png&quot;);
+        "
+      ></div>
+
+      <div
+        class="parallax-layer"
+        data-speed="0.3"
+        style="
+          background-image: url(&quot;static/FreeIndustrialZoneTileset/2Background/5.png&quot;);
+        "
+      ></div>
     </div>
 
     <div class="bottom-gear-container">
-        <div class="gear scroll-gear-1" style="background-image: url('static/GearBig.png');
-        right: -100px;
-        bottom: 0px;
-        z-index: 1001;"></div>
-        <div class="gear scroll-gear-2" style="background-image: url('static/GearBig.png');
-        right: -20px;
-        bottom: -50px; 
-        z-index: 1000; "></div>
+      <div
+        class="gear scroll-gear-1"
+        style="
+          background-image: url(&quot;static/GearBig.png&quot;);
+          right: -100px;
+          bottom: 0px;
+          z-index: 1001;
+        "
+      ></div>
+      <div
+        class="gear scroll-gear-2"
+        style="
+          background-image: url(&quot;static/GearBig.png&quot;);
+          right: -20px;
+          bottom: -50px;
+          z-index: 1000;
+        "
+      ></div>
     </div>
-<script>
-    
-    //sounds
-    const audioPrompt = document.getElementById('audio-prompt');
-    const gearSound = document.getElementById('gear-sound');
-    const phumaticSound = document.getElementById('phumatic-sound');
-     const phumaticRelSound = document.getElementById('phumaticRel-sound');
-    let audioUnlocked = false;
+    <script>
+      //sounds
+      const audioPrompt = document.getElementById("audio-prompt");
+      const gearSound = document.getElementById("gear-sound");
+      const phumaticSound = document.getElementById("phumatic-sound");
+      const phumaticRelSound = document.getElementById("phumaticRel-sound");
+      let audioUnlocked = false;
 
-    window.addEventListener('click', () => {
-        audioUnlocked = true;
-        if (audioPrompt) {
-            audioPrompt.classList.add('hidden');
-            
-            // Optional cleanup: Physically remove the element from the webpage 
+      window.addEventListener(
+        "click",
+        () => {
+          audioUnlocked = true;
+          if (audioPrompt) {
+            audioPrompt.classList.add("hidden");
+
+            // Optional cleanup: Physically remove the element from the webpage
             // after the 0.5s CSS transition finishes so it doesn't just sit there invisible
             setTimeout(() => {
-                audioPrompt.style.display = 'none';
+              audioPrompt.style.display = "none";
             }, 500);
-        }
-    }, { once: true });
-    
+          }
+        },
+        { once: true },
+      );
 
+      // 1. Target both gears using their specific classes
+      const gear1 = document.querySelectorAll(".scroll-gear-1");
+      const gear2 = document.querySelectorAll(".scroll-gear-2");
+      const parallaxLayers = document.querySelectorAll(".parallax-layer");
 
-    // 1. Target both gears using their specific classes
-    const gear1 = document.querySelectorAll('.scroll-gear-1');
-    const gear2 = document.querySelectorAll('.scroll-gear-2');
-    const parallaxLayers = document.querySelectorAll('.parallax-layer');
-
-    let lastClickAngle = 0;
-    const clickThreshold = 15;
-    // Listen for the scroll event
-    window.addEventListener('scroll', () => {
+      let lastClickAngle = 0;
+      const clickThreshold = 15;
+      // Listen for the scroll event
+      window.addEventListener("scroll", () => {
         let scrollPosition = window.scrollY;
-        let speed = 0.5; 
+        let speed = 0.5;
         let currentAngle = scrollPosition * speed;
         //- PARALLAX LOGIC ---
-        let maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        let maxScroll =
+          document.documentElement.scrollHeight - window.innerHeight;
 
         // 2. Normalize the scroll into a percentage from 0.0 (top) to 1.0 (bottom)
         // Adding a tiny safety check (|| 1) so we don't divide by zero if the page is too short
-        let scrollPercent = scrollPosition / (maxScroll || 1); 
+        let scrollPercent = scrollPosition / (maxScroll || 1);
 
-        parallaxLayers.forEach(layer => {
-            let parallaxSpeed = parseFloat(layer.getAttribute('data-speed'));
-            
-            // 3. Calculate the absolute max distance this layer is allowed to move.
-            // E.g., speed 0.3 means it will move exactly 30% of the screen height.
-            let maxTranslate = window.innerHeight * parallaxSpeed;
-            
-            // 4. Lerp the movement based on your scroll percentage!
-            let yOffset = -(scrollPercent * maxTranslate);
-            
-            layer.style.transform = `translateY(${yOffset}px)`;
+        parallaxLayers.forEach((layer) => {
+          let parallaxSpeed = parseFloat(layer.getAttribute("data-speed"));
+
+          // 3. Calculate the absolute max distance this layer is allowed to move.
+          // E.g., speed 0.3 means it will move exactly 30% of the screen height.
+          let maxTranslate = window.innerHeight * parallaxSpeed;
+
+          // 4. Lerp the movement based on your scroll percentage!
+          let yOffset = -(scrollPercent * maxTranslate);
+
+          layer.style.transform = `translateY(${yOffset}px)`;
         });
 
         // Apply the rotation
-        gear1.forEach(element => {
-            if (element) {
+        gear1.forEach((element) => {
+          if (element) {
             element.style.transform = `rotate(${scrollPosition * speed}deg)`;
             if (audioUnlocked) {
-                
             }
-        }
+          }
         });
-        gear2.forEach(element => {
-            if (element) {
-                element.style.transform = `rotate(${-scrollPosition * speed}deg)`;
-            }
+        gear2.forEach((element) => {
+          if (element) {
+            element.style.transform = `rotate(${-scrollPosition * speed}deg)`;
+          }
         });
 
         if (Math.abs(currentAngle - lastClickAngle) >= clickThreshold) {
-            playSoundWithPitch(gearSound, randomNumberBetween(0.8, 1.2));
-            // Update the last clicked angle to our current position
-            lastClickAngle = currentAngle;
+          playSoundWithPitch(gearSound, randomNumberBetween(0.8, 1.2));
+          // Update the last clicked angle to our current position
+          lastClickAngle = currentAngle;
         }
+      });
 
-    });
-
-        /**
-     * Plays an HTML audio element at a specific pitch.
-     * @param {HTMLAudioElement} audioObject - The audio element to play
-     * @param {number} pitch - The pitch/speed multiplier (1.0 is normal, 0.8 is lower, 1.2 is higher)
-     */
-    function playSoundWithPitch(audioObject, pitch) {
+      /**
+       * Plays an HTML audio element at a specific pitch.
+       * @param {HTMLAudioElement} audioObject - The audio element to play
+       * @param {number} pitch - The pitch/speed multiplier (1.0 is normal, 0.8 is lower, 1.2 is higher)
+       */
+      function playSoundWithPitch(audioObject, pitch) {
         // 1. Reset the sound to the beginning in case it's already playing
         audioObject.currentTime = 0;
-        
+
         // 2. Disable the browser's automatic pitch correction
-        audioObject.preservesPitch = false; 
-        
+        audioObject.preservesPitch = false;
+
         // 3. Set the playback rate (this now acts exactly like a game engine pitch slider)
         audioObject.playbackRate = pitch;
-        
+
         // 4. Fire the sound
         audioObject.play();
-    }
-    function randomNumberBetween(min, max) {
-        return  (Math.random() * (max - min)) + min;
-    }
+      }
+      function randomNumberBetween(min, max) {
+        return Math.random() * (max - min) + min;
+      }
 
+      const pistonCards = document.querySelectorAll(".piston-card-wrapper");
 
-    const pistonCards = document.querySelectorAll('.piston-card-wrapper');
-
-    pistonCards.forEach(card => {
-
-        card.addEventListener('mouseenter', () => {
-            playSoundWithPitch(phumaticSound, randomNumberBetween(0.95, 1.05));
+      pistonCards.forEach((card) => {
+        card.addEventListener("mouseenter", () => {
+          playSoundWithPitch(phumaticSound, randomNumberBetween(0.95, 1.05));
         });
 
-        card.addEventListener('mouseleave', () => {
-            playSoundWithPitch(phumaticRelSound, randomNumberBetween(0.95, 1.05));
+        card.addEventListener("mouseleave", () => {
+          playSoundWithPitch(phumaticRelSound, randomNumberBetween(0.95, 1.05));
         });
-    });
+      });
 
-        // --- SENSOR TRIPWIRE FOR MOBILE (AND DESKTOP) SCROLLING ---
+      // --- SENSOR TRIPWIRE FOR MOBILE (AND DESKTOP) SCROLLING ---
 
-    // 1. Set up the tripwire logic
-    const pistonObserver = new IntersectionObserver((entries) => {
+      // 1. Set up the tripwire logic
+      const pistonObserver = new IntersectionObserver(
+        (entries) => {
+          const isMobile = window.matchMedia("(max-width: 768px)").matches;
 
-        const isMobile = window.matchMedia("(max-width: 768px)").matches;
+          if (!isMobile) return;
 
-        if (!isMobile) return;
-
-        entries.forEach(entry => {
+          entries.forEach((entry) => {
             // If the card has entered the middle of the screen...
             if (entry.isIntersecting) {
-                // Check if it already fired so we don't spam the audio
-                if (!entry.target.classList.contains('is-visible')) {
-                    entry.target.classList.add('is-visible');
-                    
-                    // Fire the extending sound!
+              // Check if it already fired so we don't spam the audio
+              if (!entry.target.classList.contains("is-visible")) {
+                entry.target.classList.add("is-visible");
 
-                    playSoundWithPitch(phumaticSound, randomNumberBetween(0.95, 1.05));
+                // Fire the extending sound!
 
-                }
+                playSoundWithPitch(
+                  phumaticSound,
+                  randomNumberBetween(0.95, 1.05),
+                );
+              }
             } else {
-                // If the card leaves the screen, retract it
-                if (entry.target.classList.contains('is-visible')) {
-                    entry.target.classList.remove('is-visible');
-                    
-                    // Fire the retracting sound!
-                    playSoundWithPitch(phumaticRelSound, randomNumberBetween(0.95, 1.05));
+              // If the card leaves the screen, retract it
+              if (entry.target.classList.contains("is-visible")) {
+                entry.target.classList.remove("is-visible");
 
-                }
+                // Fire the retracting sound!
+                playSoundWithPitch(
+                  phumaticRelSound,
+                  randomNumberBetween(0.95, 1.05),
+                );
+              }
             }
-        });
-    }, {
-        // The "Tripwire Zone" - triggers when the card is 20% visible on screen
-        threshold: 0.2, 
-        // Triggers slightly closer to the center of the viewport
-        rootMargin: "-10% 0px -10% 0px" 
-    });
+          });
+        },
+        {
+          // The "Tripwire Zone" - triggers when the card is 20% visible on screen
+          threshold: 0.2,
+          // Triggers slightly closer to the center of the viewport
+          rootMargin: "-10% 0px -10% 0px",
+        },
+      );
 
-    // 2. Attach the tripwire to every single piston card on the page
-    pistonCards.forEach(card => {
+      // 2. Attach the tripwire to every single piston card on the page
+      pistonCards.forEach((card) => {
         pistonObserver.observe(card);
-    });
+      });
 
-        // --- messaging ---
-    const form = document.getElementById("transmission-form");
-    const status = document.getElementById("form-status");
+      // --- messaging ---
+      const form = document.getElementById("transmission-form");
+      const status = document.getElementById("form-status");
 
-    form.addEventListener("submit", async function(event) {
+      form.addEventListener("submit", async function (event) {
         // Stop the browser from leaving the page
         event.preventDefault();
-        
+
         // Package the data
         const data = new FormData(form);
-        
+
         try {
-            //  Send the ping silently
-            const response = await fetch(event.target.action, {
-                method: form.method,
-                body: data,
-                headers: {
-                    'Accept': 'application/json'
-                }
-            });
-            
-            // Update the UI based on the response
-            if (response.ok) {
-                status.innerHTML = "Transmission Successful. Awaiting reply.";
-                status.style.backgroundColor = "rgba(0, 255, 0, 0.1)";
-                status.style.color = "#00ff00"; // Green for success
-                status.style.display = "block";
-                form.reset(); // Clears the form
-            } else {
-                status.innerHTML = "Error: Logic module failure. Try direct ping.";
-                status.style.backgroundColor = "rgba(255, 0, 0, 0.1)";
-                status.style.color = "#ff4444"; // Red for error
-                status.style.display = "block";
-            }
-        } catch (error) {
-            status.innerHTML = "Error: Network disconnect.";
-            status.style.backgroundColor = "rgba(255, 0, 0, 0.1)";
-            status.style.color = "#ff4444";
+          //  Send the ping silently
+          const response = await fetch(event.target.action, {
+            method: form.method,
+            body: data,
+            headers: {
+              Accept: "application/json",
+            },
+          });
+
+          // Update the UI based on the response
+          if (response.ok) {
+            status.innerHTML = "Transmission Successful. Awaiting reply.";
+            status.style.backgroundColor = "rgba(0, 255, 0, 0.1)";
+            status.style.color = "#00ff00"; // Green for success
             status.style.display = "block";
+            form.reset(); // Clears the form
+          } else {
+            status.innerHTML = "Error: Logic module failure. Try direct ping.";
+            status.style.backgroundColor = "rgba(255, 0, 0, 0.1)";
+            status.style.color = "#ff4444"; // Red for error
+            status.style.display = "block";
+          }
+        } catch (error) {
+          status.innerHTML = "Error: Network disconnect.";
+          status.style.backgroundColor = "rgba(255, 0, 0, 0.1)";
+          status.style.color = "#ff4444";
+          status.style.display = "block";
         }
-    });
-</script>
-</body>
+      });
+    </script>
+  </body>
 </html>
